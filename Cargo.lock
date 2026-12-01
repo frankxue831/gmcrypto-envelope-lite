@@ -79,9 +79,9 @@ dependencies = [
 
 [[package]]
 name = "gmcrypto-core"
-version = "1.18.0"
+version = "1.21.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0418a367e01212db4e29d3cdd39dbc0c402479d7992d252b30f740221f64b104"
+checksum = "f3632287b64884b596e548a10991c189e8d68c3997b857807d4daa465ac9fc15"
 dependencies = [
  "crypto-bigint",
  "gmcrypto-simd",
@@ -106,9 +106,9 @@ dependencies = [
 
 [[package]]
 name = "gmcrypto-simd"
-version = "1.18.0"
+version = "1.21.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14c7e731273a398084daf7b65e8e7519c5535789992db3df60880fc58f0becdd"
+checksum = "7aa1181e9eb80a4cb407b966d2c188c38de4a391d70773b14ac5f281b5e3cac7"
 dependencies = [
  "cpufeatures",
 ]

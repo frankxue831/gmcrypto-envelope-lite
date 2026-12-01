@@ -513,16 +513,16 @@ fn cryptographic_dependency_inventory_records_the_reviewed_root_lockfile() {
     let inventory = repository_file("docs/security/cryptographic-dependencies.md");
 
     assert!(manifest.contains("gmcrypto-core = { version = \"1.11\", features = [\"x509\"] }"));
-    assert!(lockfile.contains("name = \"gmcrypto-core\"\nversion = \"1.18.0\""));
+    assert!(lockfile.contains("name = \"gmcrypto-core\"\nversion = \"1.21.0\""));
     assert!(lockfile.contains(
-        "checksum = \"0418a367e01212db4e29d3cdd39dbc0c402479d7992d252b30f740221f64b104\""
+        "checksum = \"f3632287b64884b596e548a10991c189e8d68c3997b857807d4daa465ac9fc15\""
     ));
     assert_markers(
         &inventory,
         &[
             "**Inventory version:** 2",
-            "The direct manifest requirement is `1.11` with `x509`; the reviewed resolution is `1.18.0`",
-            "`f6c5db80decef989774fb531eb4e7ae2d4a1f688a69c295854630706d49ab8bd`",
+            "The direct manifest requirement is `1.11` with `x509`; the reviewed resolution is `1.21.0`",
+            "`8ae730f75826896afef5bbf0282b5ed4a4e518f6d2a634e990b6934d54381f69`",
             "unsafe_code = \"forbid\"",
             "No universal constant-time claim",
         ],
