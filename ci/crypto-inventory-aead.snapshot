@@ -1,4 +1,4 @@
 # name|version|enabled-features|registry-checksum|unsafe-source-scan-status
 cpufeatures|0.3.1|default|5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566|reviewed-unsafe-present
-gmcrypto-core|1.18.0|default,sm4-aead,x509|0418a367e01212db4e29d3cdd39dbc0c402479d7992d252b30f740221f64b104|reviewed-no-unsafe-source
-gmcrypto-simd|1.18.0|none|14c7e731273a398084daf7b65e8e7519c5535789992db3df60880fc58f0becdd|reviewed-unsafe-present
+gmcrypto-core|1.21.0|default,sm4-aead,x509|f3632287b64884b596e548a10991c189e8d68c3997b857807d4daa465ac9fc15|reviewed-no-unsafe-source
+gmcrypto-simd|1.21.0|none|7aa1181e9eb80a4cb407b966d2c188c38de4a391d70773b14ac5f281b5e3cac7|reviewed-unsafe-present

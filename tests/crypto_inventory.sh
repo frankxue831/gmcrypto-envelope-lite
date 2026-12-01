@@ -52,14 +52,14 @@ trap 'cleanup_fixture' EXIT HUP INT TERM
 
 make_fixture
 replace_text "$fixture/docs/security/cryptographic-dependencies.md" \
-    'Backend registry checksum: `0418a367e01212db4e29d3cdd39dbc0c402479d7992d252b30f740221f64b104`' \
+    'Backend registry checksum: `f3632287b64884b596e548a10991c189e8d68c3997b857807d4daa465ac9fc15`' \
     'Backend registry checksum: `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`'
 expect_failure "altered documented backend checksum" "gmcrypto-core registry checksum differs from the inventory"
 cleanup_fixture
 
 make_fixture
 replace_text "$fixture/docs/security/cryptographic-dependencies.md" \
-    'Reviewed Cargo.lock SHA-256: `f6c5db80decef989774fb531eb4e7ae2d4a1f688a69c295854630706d49ab8bd`' \
+    'Reviewed Cargo.lock SHA-256: `8ae730f75826896afef5bbf0282b5ed4a4e518f6d2a634e990b6934d54381f69`' \
     'Reviewed Cargo.lock SHA-256: `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`'
 expect_failure "stale documented lock hash" "Cargo.lock differs from the reviewed inventory"
 cleanup_fixture
@@ -146,32 +146,32 @@ cleanup_fixture
 
 make_fixture
 replace_text "$fixture/ci/crypto-inventory-aead.snapshot" \
-    'gmcrypto-simd|1.18.0|none|' \
-    'unexpected-simd|1.18.0|none|'
+    'gmcrypto-simd|1.21.0|none|' \
+    'unexpected-simd|1.21.0|none|'
 expect_failure "unexpected AEAD package name" "AEAD cryptographic dependency snapshot has missing or unexpected packages"
 cleanup_fixture
 
 make_fixture
 replace_text "$fixture/ci/crypto-inventory-aead.snapshot" \
-    'gmcrypto-simd|1.18.0|none|' \
-    'gmcrypto-simd|1.17.0|none|'
+    'gmcrypto-simd|1.21.0|none|' \
+    'gmcrypto-simd|1.18.0|none|'
 replace_text "$fixture/docs/security/cryptographic-dependencies.md" \
-    '| `gmcrypto-simd` | `1.18.0` | `none` |' \
-    '| `gmcrypto-simd` | `1.17.0` | `none` |'
+    '| `gmcrypto-simd` | `1.21.0` | `none` |' \
+    '| `gmcrypto-simd` | `1.18.0` | `none` |'
 expect_failure "re-versioned AEAD package" "AEAD cryptographic dependency snapshot has missing, unexpected, or re-versioned packages"
 cleanup_fixture
 
 make_fixture
 replace_text "$fixture/ci/crypto-inventory-aead.snapshot" \
-    'gmcrypto-core|1.18.0|default,sm4-aead,x509|' \
-    'gmcrypto-core|1.18.0|default,x509|'
+    'gmcrypto-core|1.21.0|default,sm4-aead,x509|' \
+    'gmcrypto-core|1.21.0|default,x509|'
 expect_failure "AEAD snapshot feature drift" "human-readable cryptographic dependency table differs from the reviewed snapshot"
 cleanup_fixture
 
 make_fixture
 replace_text "$fixture/docs/security/cryptographic-dependencies.md" \
-    '| `gmcrypto-simd` | `1.18.0` | `none` |' \
-    '| `gmcrypto-simd` | `1.18.0` | `default` |'
+    '| `gmcrypto-simd` | `1.21.0` | `none` |' \
+    '| `gmcrypto-simd` | `1.21.0` | `default` |'
 expect_failure "doc-only AEAD feature drift" "human-readable cryptographic dependency table differs from the reviewed snapshot"
 cleanup_fixture
 

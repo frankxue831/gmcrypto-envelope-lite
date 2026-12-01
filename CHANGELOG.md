@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Updated the root and fuzz lockfiles from `gmcrypto-core` and `gmcrypto-simd` 1.18.0 to 1.21.0. The fuzz workspace pins that exact core version. The SDK still accepts `1.11` with `x509` on Rust 1.87. The review covers private-key import, DER parsing, and both envelope feature configurations. [Crypto inventory](docs/security/cryptographic-dependencies.md)
+
 - Updated the root and fuzz lockfiles to `gmcrypto-core` and `gmcrypto-simd` 1.18.0 and aligned the fuzz harness's exact pin. The envelope still requests `gmcrypto-core` version `1.11` with `x509`. The [crypto inventory](docs/security/cryptographic-dependencies.md) records the reviewed default and AEAD configurations.
 
 - Adopted `gmcrypto-core` and lockstep `gmcrypto-simd` 1.17.0 in both lockfiles and the fuzz workspace's exact core pin; the root caret requirement remains `1.11`. The move fixes RUSTSEC-2026-0387 (`crypto-bigint` 0.7.5 → 0.7.10) and RUSTSEC-2026-0385 (`ctutils` 0.4.2 → 0.4.6) in the resolved backend; `cpufeatures` moves 0.2.17 → 0.3.1 in the AEAD tier. MSRV raised from Rust 1.85 to 1.87 (`rust-version`, MSRV CI job, release-candidate toolchain pin, contributor and checklist text) because `crypto-bigint` 0.7.6+ requires it. Re-reviewed registry checksums, both feature-scoped inventories, and the lockfile hash; no unrelated package or resolved feature changed. The reachable core source change is the `sm2::mul_var` scalar lift (SM2 encrypt/decrypt; results unchanged); SM2 signing is about 60% slower upstream under `crypto-bigint` 0.7.6+. Upstream 1.17.0 gate #1 evidence attaches to the released tag. Envelope API, wire profiles, limits, and release status are unchanged.
