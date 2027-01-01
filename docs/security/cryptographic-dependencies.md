@@ -2,9 +2,9 @@
 
 **Inventory version:** 2
 
-- Reviewed Cargo.lock SHA-256: `8ae730f75826896afef5bbf0282b5ed4a4e518f6d2a634e990b6934d54381f69`
+- Reviewed Cargo.lock SHA-256: `257143571f4693bc0730adddc78b00db844ff61eab461e396dfb371cb1290f1a`
 - Root crate policy: `#![forbid(unsafe_code)]`
-- Backend registry checksum: `f3632287b64884b596e548a10991c189e8d68c3997b857807d4daa465ac9fc15`
+- Backend registry checksum: `b64e1c32b65fd2f3d307d44365f5b3ea018d86bbddd83790dbdba0328c5681c8`
 
 The reviewed boundary is the exact package, version, enabled-feature, registry-checksum, and source-scan-status snapshot in `ci/crypto-inventory.snapshot`. `ci/check-crypto-inventory.sh` obtains enabled feature edges from `cargo tree --locked -e features`, associates each checksum with its Cargo.lock package stanza, and fails if that view or the reviewed boundary changes.
 
@@ -12,7 +12,7 @@ The reviewed boundary is the exact package, version, enabled-feature, registry-c
 | --- | --- | --- | --- | --- | --- |
 | `base64` | `0.22.1` | `alloc`, `default`, `std` | `72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6` | reviewed: no unsafe source | Standard-padded encoded envelope fields plus SDK canonicality checks |
 | `getrandom` | `0.4.3` | `default`, `sys_rng` | `300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099` | reviewed: unsafe source present | Operating-system randomness for each session key and request metadata |
-| `gmcrypto-core` | `1.21.0` | `default`, `x509` | `f3632287b64884b596e548a10991c189e8d68c3997b857807d4daa465ac9fc15` | reviewed: no unsafe source | SM2 signing, verification and wrapping; SM3; SM4; PKCS#8, SPKI, PEM, and X.509 parsing |
+| `gmcrypto-core` | `1.21.1` | `default`, `x509` | `b64e1c32b65fd2f3d307d44365f5b3ea018d86bbddd83790dbdba0328c5681c8` | reviewed: no unsafe source | SM2 signing, verification and wrapping; SM3; SM4; PKCS#8, SPKI, PEM, and X.509 parsing |
 | `crypto-bigint` | `0.7.10` | `subtle`, `zeroize` | `9c035cb64cba03dad2fb921f3e218785e8cf9a41790da5eb3a1400f62fa2be11` | reviewed: unsafe source present | Backend integer arithmetic |
 | `ctutils` | `0.4.6` | `default`, `subtle` | `fe3e9d21d39e6f39ff46e03d5b621424f88ee23d8a1672c6bfc9ccc7f2da4f6a` | reviewed: no unsafe source | Backend constant-time selection and equality utilities |
 | `cmov` | `0.5.4` | `default` | `0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a` | reviewed: unsafe source present | Backend architecture-specific conditional-move primitives |
@@ -23,7 +23,7 @@ The reviewed boundary is the exact package, version, enabled-feature, registry-c
 | `zeroize` | `1.9.0` | `alloc`, `default`, `derive`, `zeroize_derive` | `e13c156562582aa81c60cb29407084cdb54c4164760106ab78e6c5b0858cf64e` | reviewed: unsafe source present | SDK-owned session-key, plaintext, and authentication-input guards |
 | `zeroize_derive` | `1.5.0` | `default` | `3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328` | reviewed: no unsafe source | Macro implementation used by zeroization derives |
 
-The direct manifest requirement is `1.11` with `x509`; the reviewed resolution is `1.21.0`, whose enabled feature set also includes `default`.
+The direct manifest requirement is `1.11` with `x509`; the reviewed resolution is `1.21.1`, whose enabled feature set also includes `default`.
 
 ## AEAD feature boundary
 
@@ -31,9 +31,9 @@ The rows below are compiled only under the opt-in `aead` feature (`aead = ["gmcr
 
 | Dependency | Resolved version | Enabled features | Registry checksum | Source-scan status | SDK responsibility |
 | --- | --- | --- | --- | --- | --- |
-| `gmcrypto-core` | `1.21.0` | `default`, `sm4-aead`, `x509` | `f3632287b64884b596e548a10991c189e8d68c3997b857807d4daa465ac9fc15` | reviewed: no unsafe source | Adds SM4-GCM and SM4-CCM sealing and opening for the AEAD envelope mode |
-| `gmcrypto-simd` | `1.21.0` | `none` | `7aa1181e9eb80a4cb407b966d2c188c38de4a391d70773b14ac5f281b5e3cac7` | reviewed: unsafe source present | GHASH carryless-multiply and SIMD SM4 S-box backends quarantined out of `gmcrypto-core` |
-| `cpufeatures` | `0.3.1` | `default` | `5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566` | reviewed: unsafe source present | Runtime CPU-capability detection for SIMD backend selection |
+| `gmcrypto-core` | `1.21.1` | `default`, `sm4-aead`, `x509` | `b64e1c32b65fd2f3d307d44365f5b3ea018d86bbddd83790dbdba0328c5681c8` | reviewed: no unsafe source | Adds SM4-GCM and SM4-CCM sealing and opening for the AEAD envelope mode |
+| `gmcrypto-simd` | `1.21.1` | `none` | `25c9673d5262238c191349fb9a72a7832382ad9d92de20c78a2b7c6afd9d6a7f` | reviewed: unsafe source present | GHASH carryless-multiply and SIMD SM4 S-box backends quarantined out of `gmcrypto-core` |
+| `cpufeatures` | `0.3.2` | `default` | `792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f` | reviewed: unsafe source present | Runtime CPU-capability detection for SIMD backend selection |
 
 The `sm4-aead` feature is atomic in `gmcrypto-core` and is defined as `["dep:gmcrypto-simd"]`: enabling GCM alone or CCM alone is not possible, and the SIMD crate is the AVX2/NEON and GHASH `clmul`/`pmull` quarantine that lets `gmcrypto-core` keep `unsafe_code = "forbid"` while `gmcrypto-simd` itself sets `unsafe_code = "warn"`. CCM itself does not call `gmcrypto-simd`; the SIMD crate is still compiled because `sm4-aead` is atomic. `cpufeatures` depends on the already-locked `libc`, which remains outside this cryptographic boundary as platform plumbing. No constant-time claim is made for the SIMD backends. Each source-scan status remains limited to the exact registry checksum in its row and is not an audit or a safety proof.
 
@@ -81,7 +81,15 @@ The SM2 signing and key-wrapping implementations, SM3, and the single-shot SM4-C
 
 Upstream Gate #1 ran default and AEAD against Envelope Lite `4299f98` using core source candidate `6722936`. That candidate matches the signed 1.21.0 release across `crates/` and the workspace `Cargo.toml`. The upstream run used a temporary source override. The locked builds for this adoption resolve both packages from crates.io. [Gate #1 evidence](https://github.com/frankxue831/gm-crypto-rs/blob/v1.21.0/docs/v1.21.0-gate1-evidence.md)
 
-Each source-scan status is limited to the exact registry checksum in its row and means only whether an unsafe item or unsafe block was found in that package's Rust source during review; it is not an audit or a safety proof. The reviewed `gmcrypto-core` 1.21.0 manifest also sets `unsafe_code = "forbid"`, limited to the checksum above.
+For the [1.21.0 to 1.21.1 update](https://github.com/frankxue831/gm-crypto-rs/compare/v1.21.0...v1.21.1), both lockfiles move `gmcrypto-core` and `gmcrypto-simd` to 1.21.1 and `cpufeatures` to 0.3.2. The Rust 1.87 minimum and both feature sets stay unchanged. The downloaded archives matched the lockfile checksums, and the unpacked sources matched the archives. The published core and SIMD manifests, production files and build scripts matched their respective release tags. The source scan found no unsafe items or blocks in core and retained the unsafe-source classifications for SIMD and `cpufeatures`.
+
+Both configurations import encrypted PKCS#8 keys and extract public keys from X.509 certificates. The backend applies stricter key and DER checks, including rejection of duplicate extension identifiers. Existing integrations should check their certificate and key fixtures. The AEAD frame always carries a 12-byte nonce, so the new empty-nonce rejection in single-shot GCM does not affect valid frames. The backend now authenticates CCM data block by block. The SIMD changes and the new `cpufeatures` build script affect CPU feature selection in the AEAD dependency graph.
+
+[Upstream Gate #1](https://github.com/frankxue831/gm-crypto-rs/blob/v1.21.1/docs/v1.21.1-gate1-evidence.md) passed both configurations against Envelope Lite `ca847e6`. The source candidate `6220188` matches the release `8b306cb` across `crates/` and the workspace manifest. The SDK lockfiles use crates.io packages.
+
+Separately, both lockfiles resolve `serde_json` 1.0.157 to address [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html), [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html) and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html). This change also contributes to the root lockfile hash.
+
+Each source-scan status is limited to the exact registry checksum in its row and means only whether an unsafe item or unsafe block was found in that package's Rust source during review; it is not an audit or a safety proof. The reviewed `gmcrypto-core` 1.21.1 manifest also sets `unsafe_code = "forbid"`, limited to the checksum above.
 
 Platform plumbing such as `cfg-if`, `libc`, and `r-efi` is intentionally outside this cryptographic boundary because it selects or binds operating-system facilities rather than implementing the reviewed cryptographic primitives. Generic-container and arithmetic scaffolding inside the resolved backend graph — `hybrid-array`, `typenum`, `num-traits`, and the build-time `autocfg` — is likewise outside the boundary because it provides type-level array and numeric-trait machinery rather than implementing the reviewed primitives. It remains pinned by Cargo.lock and therefore changes still invalidate the recorded lockfile hash. This boundary is not a claim that every transitive dependency, platform implementation, compiler, allocator, or operating system has been source-reviewed.
 

@@ -14,6 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Updated the root and fuzz lockfiles to `gmcrypto-core` and `gmcrypto-simd` 1.21.1 and `cpufeatures` 0.3.2. The fuzz workspace pins the new core version. The root requirement stays at `1.11` with `x509` on Rust 1.87. See the [dependency inventory](docs/security/cryptographic-dependencies.md) for the stricter key and certificate checks.
+- Updated `serde_json` to 1.0.157 in both lockfiles to address RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
+
 - Updated the root and fuzz lockfiles from `gmcrypto-core` and `gmcrypto-simd` 1.18.0 to 1.21.0. The fuzz workspace pins that exact core version. The SDK still accepts `1.11` with `x509` on Rust 1.87. The review covers private-key import, DER parsing, and both envelope feature configurations. [Crypto inventory](docs/security/cryptographic-dependencies.md)
 
 - Updated the root and fuzz lockfiles to `gmcrypto-core` and `gmcrypto-simd` 1.18.0 and aligned the fuzz harness's exact pin. The envelope still requests `gmcrypto-core` version `1.11` with `x509`. The [crypto inventory](docs/security/cryptographic-dependencies.md) records the reviewed default and AEAD configurations.
