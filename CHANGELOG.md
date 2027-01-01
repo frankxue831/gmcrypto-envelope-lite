@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Updated `serde`, `serde_core` and `serde_derive` from 1.0.228 to 1.0.230 in the root lockfile to match the fuzz workspace.
 - Updated the root and fuzz lockfiles to `gmcrypto-core` and `gmcrypto-simd` 1.21.1 and `cpufeatures` 0.3.2. The fuzz workspace pins the new core version. The root requirement stays at `1.11` with `x509` on Rust 1.87. See the [dependency inventory](docs/security/cryptographic-dependencies.md) for the stricter key and certificate checks.
 - Updated `serde_json` to 1.0.157 in both lockfiles to address RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
 
