@@ -381,7 +381,8 @@ check_contract() (
         'RUSTDOCFLAGS="-D missing-docs -D warnings" cargo doc --locked --no-deps' \
         'RUSTDOCFLAGS="-D missing-docs -D warnings" cargo doc --locked --no-deps --features aead' \
         'cargo test --test release_documents --locked' \
-        'cargo deny check'
+        'cargo deny check' \
+        'cargo deny --locked --manifest-path fuzz/Cargo.toml --config deny.toml check -D yanked'
     do
         require_run_step "$check_tmp/ci-quality" "$command" \
             "quality job is missing required run step: $command"
@@ -596,6 +597,11 @@ cp "$tmp/fixture/.github/workflows/ci.yml" "$tmp/ci.original"
 sed 's/cargo test --all-targets --locked/cargo test --locked/' \
     "$tmp/ci.original" >"$tmp/fixture/.github/workflows/ci.yml"
 expect_valid_mutation_rejected "missing required job command" "$tmp/fixture"
+cp "$tmp/ci.original" "$tmp/fixture/.github/workflows/ci.yml"
+
+sed 's/ check -D yanked$/ check/' \
+    "$tmp/ci.original" >"$tmp/fixture/.github/workflows/ci.yml"
+expect_valid_mutation_rejected "fuzz dependency check accepts yanked crates" "$tmp/fixture"
 cp "$tmp/ci.original" "$tmp/fixture/.github/workflows/ci.yml"
 
 sed 's/^  fuzz-smoke:/  fuzz-renamed:/' \
