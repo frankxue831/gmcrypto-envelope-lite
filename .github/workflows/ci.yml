@@ -104,6 +104,7 @@ jobs:
       - name: Verify cryptographic dependency inventory
         run: ./ci/check-crypto-inventory.sh
       - run: cargo deny check
+      - run: cargo deny --locked --manifest-path fuzz/Cargo.toml --config deny.toml check -D yanked
       - name: Verify current checkout boundary
         run: ./ci/check-open-source-boundary.sh --worktree .
       - name: Verify complete repository export

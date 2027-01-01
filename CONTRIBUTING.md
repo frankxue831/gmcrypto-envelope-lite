@@ -21,12 +21,15 @@ cargo test --doc --locked
 RUSTDOCFLAGS="-D missing-docs -D warnings" cargo doc --locked --no-deps
 sh tests/workflows.sh
 cargo deny check
+cargo deny --locked --manifest-path fuzz/Cargo.toml --config deny.toml check -D yanked
 sh tests/open_source_boundary.sh
 ./ci/check-open-source-boundary.sh --worktree .
 package_parent=$(mktemp -d "${TMPDIR:-/tmp}/secure-envelope-package-check.XXXXXX")
 trap 'rm -rf "$package_parent"' 0 HUP INT TERM
 ./ci/check-cargo-package.sh "$PWD" "$package_parent/package"
 ```
+
+The fuzz workspace uses the root dependency policy and treats yanked crates as errors. Its `fuzz/deny.exceptions.toml` allows NCSA only for `libfuzzer-sys` 0.4.13. Recheck the published license terms when upgrading that crate.
 
 The package helper requires a clean worktree. Its `mktemp` parent keeps the package output outside the repository and is removed when the shell exits.
 

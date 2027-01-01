@@ -2,6 +2,7 @@
 name = "gmcrypto-envelope-lite-fuzz"
 version = "0.0.0"
 publish = false
+license = "MIT OR Apache-2.0"
 edition = "2024"
 
 [package.metadata]
@@ -11,7 +12,7 @@ cargo-fuzz = true
 base64 = "0.22.1"
 gmcrypto-core = { version = "=1.21.1", features = ["x509"] }
 libfuzzer-sys = "0.4"
-gmcrypto-envelope-lite = { path = "..", features = ["aead"] }
+gmcrypto-envelope-lite = { path = "..", version = "0.4.0", features = ["aead"] }
 
 [workspace]
 members = ["."]

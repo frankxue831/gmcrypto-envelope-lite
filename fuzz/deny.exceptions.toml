@@ -1,0 +1,4 @@
+# Match the NCSA term in the published libfuzzer-sys 0.4.13 manifest.
+exceptions = [
+    { crate = "libfuzzer-sys@0.4.13", allow = ["NCSA"] },
+]
