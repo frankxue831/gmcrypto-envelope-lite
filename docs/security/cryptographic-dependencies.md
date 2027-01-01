@@ -2,7 +2,7 @@
 
 **Inventory version:** 2
 
-- Reviewed Cargo.lock SHA-256: `257143571f4693bc0730adddc78b00db844ff61eab461e396dfb371cb1290f1a`
+- Reviewed Cargo.lock SHA-256: `9b1dfc4e98996d6979852fbd474fb7043130db0f153bce648c00bb4cadd62c52`
 - Root crate policy: `#![forbid(unsafe_code)]`
 - Backend registry checksum: `b64e1c32b65fd2f3d307d44365f5b3ea018d86bbddd83790dbdba0328c5681c8`
 
@@ -88,6 +88,8 @@ Both configurations import encrypted PKCS#8 keys and extract public keys from X.
 [Upstream Gate #1](https://github.com/frankxue831/gm-crypto-rs/blob/v1.21.1/docs/v1.21.1-gate1-evidence.md) passed both configurations against Envelope Lite `ca847e6`. The source candidate `6220188` matches the release `8b306cb` across `crates/` and the workspace manifest. The SDK lockfiles use crates.io packages.
 
 Separately, both lockfiles resolve `serde_json` 1.0.157 to address [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html), [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html) and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html). This change also contributes to the root lockfile hash.
+
+The root lockfile now matches the fuzz workspace on `serde`, `serde_core` and `serde_derive` 1.0.230. In the root graph, `serde_derive` uses `syn` 3.0.15 while `thiserror-impl` and `zeroize_derive` still use `syn` 2.0.118. This changes the lockfile hash but leaves both cryptographic inventories unchanged.
 
 Each source-scan status is limited to the exact registry checksum in its row and means only whether an unsafe item or unsafe block was found in that package's Rust source during review; it is not an audit or a safety proof. The reviewed `gmcrypto-core` 1.21.1 manifest also sets `unsafe_code = "forbid"`, limited to the checksum above.
 

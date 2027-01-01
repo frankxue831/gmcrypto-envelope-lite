@@ -59,7 +59,7 @@ cleanup_fixture
 
 make_fixture
 replace_text "$fixture/docs/security/cryptographic-dependencies.md" \
-    'Reviewed Cargo.lock SHA-256: `257143571f4693bc0730adddc78b00db844ff61eab461e396dfb371cb1290f1a`' \
+    'Reviewed Cargo.lock SHA-256: `9b1dfc4e98996d6979852fbd474fb7043130db0f153bce648c00bb4cadd62c52`' \
     'Reviewed Cargo.lock SHA-256: `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`'
 expect_failure "stale documented lock hash" "Cargo.lock differs from the reviewed inventory"
 cleanup_fixture

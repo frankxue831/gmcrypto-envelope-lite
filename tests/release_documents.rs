@@ -522,7 +522,7 @@ fn cryptographic_dependency_inventory_records_the_reviewed_root_lockfile() {
         &[
             "**Inventory version:** 2",
             "The direct manifest requirement is `1.11` with `x509`; the reviewed resolution is `1.21.1`",
-            "`257143571f4693bc0730adddc78b00db844ff61eab461e396dfb371cb1290f1a`",
+            "`9b1dfc4e98996d6979852fbd474fb7043130db0f153bce648c00bb4cadd62c52`",
             "unsafe_code = \"forbid\"",
             "No universal constant-time claim",
         ],
